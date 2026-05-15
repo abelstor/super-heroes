@@ -53,8 +53,10 @@ git clone https://github.com/abelstor/super-heroes.git
 # 2. Navigate into the project folder
 cd super-heroes
 
-# 3. Install dependencies
+# 3. Edit the `.env` file with the environment variables based on the `.env.template` file
+
+# 4. Install dependencies
 npm install
 
-# 4. Start the development server
+# 5. Start the development server
 npm run dev
