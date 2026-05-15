@@ -1,3 +1,7 @@
+import { useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
+import { useSearchParams } from 'react-router';
+
 import { CustomBreadcrumbs } from '@/components/custom/CustomBreadcrumbs';
 import { CustomJumbotron } from '@/components/custom/CustomJumbotron';
 import { CustomPagination } from '@/components/custom/CustomPagination';
@@ -5,13 +9,15 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getHeroesByPageAction } from '@/heroes/actions/get-heroes-by-page.action';
 import { HeroGrid } from '@/heroes/components/HeroGrid';
 import { HeroStats } from '@/heroes/components/HeroStats';
-import { useQuery } from '@tanstack/react-query';
-import { useState } from 'react';
 
 export const HomePage = () => {
-  const [activeTab, setActiveTab] = useState<
-    'all' | 'favorites' | 'heroes' | 'villains'
-  >('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = searchParams.get('tab') ?? 'all';
+
+  const selectedTab = useMemo(() => {
+    const validTabs = ['all', 'favorites', 'heroes', 'villains'];
+    return validTabs.includes(activeTab) ? activeTab : 'all';
+  }, [activeTab]);
 
   const { data: heroesResponse } = useQuery({
     queryKey: ['heroes'],
@@ -21,66 +27,90 @@ export const HomePage = () => {
 
   return (
     <>
-      <>
-        {/* Header */}
-        <CustomJumbotron
-          title="Universo de SuperHéroes"
-          description="Descubre, explora y administra super héroes y villanos"
-        />
+      {/* Header */}
+      <CustomJumbotron
+        title="Universo de SuperHéroes"
+        description="Descubre, explora y administra super héroes y villanos"
+      />
 
-        <CustomBreadcrumbs currentPage="Super Héroes" />
+      <CustomBreadcrumbs currentPage="Super Héroes" />
 
-        {/* Stats Dashboard */}
-        <HeroStats />
+      {/* Stats Dashboard */}
+      <HeroStats />
 
-        {/* Tabs */}
-        <Tabs value={activeTab} className="mb-8">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="all" onClick={() => setActiveTab('all')}>
-              All Characters (16)
-            </TabsTrigger>
-            <TabsTrigger
-              value="favorites"
-              className="flex items-center gap-2"
-              onClick={() => setActiveTab('favorites')}
-            >
-              Favorites (3)
-            </TabsTrigger>
-            <TabsTrigger value="heroes" onClick={() => setActiveTab('heroes')}>
-              Heroes (12)
-            </TabsTrigger>
-            <TabsTrigger
-              value="villains"
-              onClick={() => setActiveTab('villains')}
-            >
-              Villains (2)
-            </TabsTrigger>
-          </TabsList>
+      {/* Tabs */}
+      <Tabs value={selectedTab} className="mb-8">
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger
+            value="all"
+            onClick={() =>
+              setSearchParams((prev) => {
+                prev.set('tab', 'all');
+                return prev;
+              })
+            }
+          >
+            All Characters (16)
+          </TabsTrigger>
+          <TabsTrigger
+            value="favorites"
+            className="flex items-center gap-2"
+            onClick={() =>
+              setSearchParams((prev) => {
+                prev.set('tab', 'favorites');
+                return prev;
+              })
+            }
+          >
+            Favorites (3)
+          </TabsTrigger>
+          <TabsTrigger
+            value="heroes"
+            onClick={() =>
+              setSearchParams((prev) => {
+                prev.set('tab', 'heroes');
+                return prev;
+              })
+            }
+          >
+            Heroes (12)
+          </TabsTrigger>
+          <TabsTrigger
+            value="villains"
+            onClick={() =>
+              setSearchParams((prev) => {
+                prev.set('tab', 'villains');
+                return prev;
+              })
+            }
+          >
+            Villains (2)
+          </TabsTrigger>
+        </TabsList>
 
-          <TabsContent value="all">
-            {/* Mostrar todos los personajes */}
-            <HeroGrid heroes={heroesResponse?.heroes ?? []} />
-          </TabsContent>
-          <TabsContent value="favorites">
-            {/* Mostrar todos los personajes favoritos */}
-            <h1>Favoritos!!!</h1>
-            <HeroGrid heroes={[]} />
-          </TabsContent>
-          <TabsContent value="heroes">
-            {/* Mostrar todos los héroes */}
-            <h1>Héroes</h1>
-            <HeroGrid heroes={[]} />
-          </TabsContent>
-          <TabsContent value="villains">
-            {/* Mostrar todos los Villanos */}
-            <h1>Villanos</h1>
-            <HeroGrid heroes={[]} />
-          </TabsContent>
-        </Tabs>
+        <TabsContent value="all">
+          {/* Mostrar todos los personajes */}
+          <HeroGrid heroes={heroesResponse?.heroes ?? []} />
+        </TabsContent>
+        <TabsContent value="favorites">
+          {/* Mostrar todos los personajes favoritos */}
+          <h1>Favoritos!!!</h1>
+          <HeroGrid heroes={[]} />
+        </TabsContent>
+        <TabsContent value="heroes">
+          {/* Mostrar todos los héroes */}
+          <h1>Héroes</h1>
+          <HeroGrid heroes={[]} />
+        </TabsContent>
+        <TabsContent value="villains">
+          {/* Mostrar todos los Villanos */}
+          <h1>Villanos</h1>
+          <HeroGrid heroes={[]} />
+        </TabsContent>
+      </Tabs>
 
-        {/* Pagination */}
-        <CustomPagination totalPages={8} />
-      </>
+      {/* Pagination */}
+      <CustomPagination totalPages={8} />
     </>
   );
 };
