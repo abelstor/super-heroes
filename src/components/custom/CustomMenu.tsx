@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils';
 import {
-    NavigationMenuItem,
-    NavigationMenuLink,
+  NavigationMenuItem,
+  NavigationMenuLink,
 } from '@radix-ui/react-navigation-menu';
 import { Link, useLocation } from 'react-router';
 import { NavigationMenu, NavigationMenuList } from '../ui/navigation-menu';
@@ -14,7 +14,7 @@ export const CustomMenu = () => {
   };
 
   return (
-    <NavigationMenu>
+    <NavigationMenu className="py-5">
       <NavigationMenuList>
         {/* Home */}
         <NavigationMenuItem>
