@@ -38,7 +38,7 @@ export const HeroStats = () => {
       >
         <div className="text-lg font-bold">{summary?.strongestHero.alias}</div>
         <p className="text-xs text-muted-foreground">
-          Strength: {summary?.strongestHero.strength}
+          Strength: {summary?.strongestHero.strength}/10
         </p>
       </HeroStatCard>
 
