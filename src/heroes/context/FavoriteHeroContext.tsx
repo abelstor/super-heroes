@@ -1,8 +1,8 @@
 import {
-    createContext,
-    useEffect,
-    useState,
-    type PropsWithChildren,
+  createContext,
+  useEffect,
+  useState,
+  type PropsWithChildren,
 } from 'react';
 import type { Hero } from '../types/hero.interface';
 
@@ -20,8 +20,8 @@ interface FavoriteHeroContext {
 export const FavoriteHeroContext = createContext({} as FavoriteHeroContext);
 
 const getFavoritesFromLocalStorage = (): Hero[] => {
-  const favorites = localStorage.getItem('favorite');
-  return favorites ? JSON.parse('favorites') : [];
+  const favorites = localStorage.getItem('favorites');
+  return favorites ? JSON.parse(favorites) : [];
 };
 
 export const FavoriteHeroProvider = ({ children }: PropsWithChildren) => {
